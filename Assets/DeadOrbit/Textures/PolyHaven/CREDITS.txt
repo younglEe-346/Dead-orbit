@@ -1,0 +1,2 @@
+Textures from Poly Haven (https://polyhaven.com), licensed CC0 (public domain).
+metal_plate, metal_plate_02, rusty_painted_metal, rubber_tiles, anti_skid_tiles - 1K JPG, diffuse + normal (OpenGL).

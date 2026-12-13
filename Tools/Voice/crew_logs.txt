@@ -1,0 +1,5 @@
+log1|Personal log. Day forty one. Reyes came back from the spacewalk with something frozen to her suit. We thought it was ice. By morning it was gone, and so was she. If anyone finds this, do not trust the dark.
+log2|We sealed the robotics hatch. It did not matter. It is in the walls now. It only moves when nobody is looking, so we take turns watching it. Nobody can stay awake forever. I am so tired.
+mc|Station, this is Mission Control. We read you. We read you! Thank God. Your capsule is cleared to undock. Get in the capsule, and do not look back.
+orbit|Mission Control here. Good burn. We have you in a stable orbit. Look out of the window. Enjoy the view, you earned it.
+splash|Splashdown confirmed. The recovery team is on the way. Welcome home.

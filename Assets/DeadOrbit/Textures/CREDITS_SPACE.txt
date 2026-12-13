@@ -1,0 +1,17 @@
+Dead Orbit - space imagery credits
+
+DO_EarthDay.jpg
+  NASA Visible Earth, "Blue Marble: Land Surface, Shallow Water, and Shaded Topography"
+  (land_shallow_topo), NASA Goddard Space Flight Center. Public domain (NASA imagery).
+  Downscaled from 21600x10800 to 4096x2048.
+
+DO_StarMap.png
+  NASA/Goddard Space Flight Center Scientific Visualization Studio, "Deep Star Maps 2020"
+  (starmap_2020_4k.exr), from the Hipparcos-2, Tycho-2 and Gaia DR2 catalogues. Public domain.
+  Tonemapped from HDR to 8-bit.
+
+DO_EarthClouds.png
+  Procedural (fractal noise generated in Blender for this project), not real cloud data.
+
+3D models (stalker, rivet gun, power cell, CO2 filter, capsule cockpit, station modules)
+  Made for this project with Blender scripts in Tools/Blender.

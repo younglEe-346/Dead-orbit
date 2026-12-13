@@ -1,0 +1,69 @@
+# ---- Unity generated ----
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/Assets/_Recovery/
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# ---- IDE / tooling ----
+.vs/
+.vscode/
+.idea/
+.utmp/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+crashlytics-build.properties
+
+# ---- Builds and install files ----
+/InstallKit/
+*.apk
+*.aab
+*.unitypackage
+*.symbols.zip
+
+# ---- Large downloads (re-downloadable) ----
+/Tools/models_dl/
+/Tools/nasa_dl/
+
+# ---- Presentation: keep the final deck, skip drafts, previews and renders ----
+/Presentation/*.mp4
+/Presentation/DeadOrbit_Defense.pptx
+/Presentation/DeadOrbit_Defense.pdf
+/Presentation/DeadOrbit_Defense_v1.pptx
+/Presentation/DeadOrbit_Defense_final.*
+/Presentation/DeadOrbit_Defense_modern*
+/Presentation/build/render*/
+/Presentation/build/final/shots*/
+/Presentation/build/final/*.mp4
+/Presentation/build/final/*_raw.pptx
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# ---- Misc generated ----
+TempAssembly.dll
+*.slnx
+*.blend1
+

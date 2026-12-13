@@ -1,0 +1,22 @@
+intro|Hello? Can you hear me? This is the station computer. You are on board the station, and the power is out. Use the left stick to walk, and the right stick to turn. First, find the flashlight. Follow the yellow arrow, and grab it with the side button of your controller.
+hatch|Good. Pull the trigger to switch the light on. Now open the hatch in front of you. Reach out, and grab the handle.
+power|The station has no power. Find three glowing power cells, and put them into the power console. The arrow will show you the way.
+cell|Good, you have a power cell. Bring it to the power console, and push it into a free slot.
+powered|Power is back. But the air is getting worse. Find the blue air filter, and put it into the scrubber machine. Careful. Something woke up when the lights came on.
+monster|Listen to me. It only moves when you are not looking at it. Keep your eyes on it, and shine your light at it to drive it away.
+filter|You have the filter. Bring it to the scrubber machine, and put it on top.
+code|The air is clean. There is a weapon on board, locked in a cabinet. The code is written on the wall of this room. Go and read it.
+codesaid|The code is nine. Zero. Three. Go back to the weapon locker in the airlock, near the start. Type nine, zero, three, and press OK.
+gun|The locker is open. Take the rivet gun. Pull the trigger to shoot. Three hits will scare the creature away.
+robotics|Now go to the end of the station, and open the robotics hatch.
+clamps|Release the capsule clamps. Press the three buttons on the arm console, in the order shown on the screen.
+shutters|The clamps are free. Now open the window shutters. Press the big button near the round window.
+checklist|Everything is ready. Run back to the capsule where you started, and answer the three questions. Then we can go home.
+caught|You blacked out. You are back at the last safe point. Keep going.
+valve|Power is back. Careful. Something woke up when the lights came on. And the power surge broke a pipe in the medical bay. The air is leaking out. Go to the medical bay, at the first junction. Grab the red valve wheel, and turn it round and round, until the leak stops.
+medkit|The leak has stopped. But you breathed in a lot of bad air. Take the medical kit from the bed, and hold it against your chest.
+airfilter|You feel better. But the air is still getting worse. Find the blue air filter, and put it into the scrubber machine.
+fuses|The robotics hatch has no power. Its fuses burned out. Find three yellow fuses near the second junction, and put them into the fuse box, next to the robotics hatch.
+fuse|You have a fuse. Put it into the fuse box, next to the robotics hatch.
+antenna|The window is open. Now we must call home. Go to the comms room, at the first junction. Grab the crank handle, and turn it round and round, to raise the antenna.
+launch|Mission control has cleared us. Run back to the capsule where you started. Flip the three switches, then pull the big red lever. Let's go home.
