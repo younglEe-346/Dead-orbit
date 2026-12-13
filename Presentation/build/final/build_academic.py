@@ -356,8 +356,16 @@ emblem(s, 10.65, 3.75, 1)
 text(s, .8, 2.3, 7.0, 1.5, "Thank you", 96, font=HEAD, name="a2_t")
 text(s, .85, 3.95, 6.5, .8, "Questions?", 40, AMBER, HEAD, name="a3_q")
 text(s, .85, 5.0, 6.5, .5, "The headset is ready if you want to try it.", 20, MUTED, name="a4_s")
+GH_URL = "https://github.com/younglEe-346/Dead-Orbit"
+ghb = box(s, .85, 5.85, 6.35, .95, TILE, "a5_gh_box", radius=.22)
+gh = text(s, 1.15, 5.98, 5.9, .75, "Code and technical details on GitHub\ngithub.com/younglEe-346/Dead-Orbit",
+          14, MUTED, name="a5_gh_txt", spacing=1.1)
+p0, p1 = gh.text_frame.paragraphs
+p1.runs[0].font.size, p1.runs[0].font.color.rgb, p1.runs[0].font.name = Pt(20), rgb(CYAN), HEAD
+for shp in (ghb, gh): shp.click_action.hyperlink.address = GH_URL   # whole chip clickable in the slideshow
 notes(s, "One sentence: a complete VR game from waking up to splashdown, designed so that someone who never played "
-         "a game can finish it. Then offer the headset and take questions.\n[30 seconds, then questions]")
+         "a game can finish it. Then offer the headset and take questions. Point to the GitHub link for anyone who "
+         "wants the code, the README and the technical details.\n[30 seconds, then questions]")
 
 # ---------------- footer: section, number, progress ----------------
 content = [(s, sec) for s, sec in META if sec]
