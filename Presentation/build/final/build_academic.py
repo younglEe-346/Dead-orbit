@@ -183,17 +183,17 @@ notes(s, "Slater (2009): place illusion and plausibility. If the place feels rea
 # ---------------- Design ----------------
 SECTION[0] = "Design"
 s = new_slide()
-title(s, "16 builds. Test, fix, repeat.")
-X = lambda b: 1.0 + (b - 1) * .755      # x of build b
+title(s, "19 builds. Test, fix, repeat.")
+X = lambda b: 1.0 + (b - 1) * .629      # x of build b
 TY = 4.05
-box(s, X(1), TY - .03, X(16) - X(1), .06, TRACK, "track_tl", radius=.5)
-box(s, X(1), TY - .03, X(16) - X(1), .06, AMBER, "a1_wipe", radius=.5)
-for b in range(1, 17):
-    d = .42 if b == 16 else .28
-    dot(s, X(b), TY, d, AMBER if b == 16 else TXT, f"a1_tl{b-1:02d}")
-    text(s, X(b) - .4, TY + .32, .8, .35, str(b), 15, AMBER if b == 16 else MUTED, HEAD, PP_ALIGN.CENTER, f"a1_tl{b-1:02d}n")
+box(s, X(1), TY - .03, X(19) - X(1), .06, TRACK, "track_tl", radius=.5)
+box(s, X(1), TY - .03, X(19) - X(1), .06, AMBER, "a1_wipe", radius=.5)
+for b in range(1, 20):
+    d = .42 if b == 19 else .28
+    dot(s, X(b), TY, d, AMBER if b == 19 else TXT, f"a1_tl{b-1:02d}")
+    text(s, X(b) - .4, TY + .32, .8, .35, str(b), 15, AMBER if b == 19 else MUTED, HEAD, PP_ALIGN.CENTER, f"a1_tl{b-1:02d}n")
 phases = [(2, 4, "Look and\nsound", CYAN), (5, 8, "The\ncreature", RED), (9, 11, "Crew\nstories", AMBER),
-          (12, 14, "New\nrooms", CYAN), (15, 16, "Comfort", RED)]
+          (12, 14, "New\nrooms", CYAN), (15, 16, "Comfort", RED), (17, 19, "Headset\nfixes", CYAN)]
 for i, (a, b, lab, c) in enumerate(phases):
     g = i + 2
     box(s, X(a) - .14, 3.45, X(b) - X(a) + .28, .05, c, f"a{g}_br", radius=.5)
@@ -201,17 +201,17 @@ for i, (a, b, lab, c) in enumerate(phases):
     text(s, cxp - 1.0, 2.35, 2.0, 1.0, lab, 22, TXT, HEAD, PP_ALIGN.CENTER, f"a{g}_l", spacing=1.0, anchor=MSO_ANCHOR.BOTTOM)
 x = .78
 for j, t in enumerate(["Implement", "Test", "Observe", "Fix"]):
-    b_ = pill(s, x, 5.55, t, TILE, TXT, f"a7_p{j}", 18)
+    b_ = pill(s, x, 5.55, t, TILE, TXT, f"a8_p{j}", 18)
     x += b_.width / 914400
     if j < 3:
-        text(s, x, 5.55, .45, 18 / 72 * 1.9, "›", 24, AMBER, HEAD, PP_ALIGN.CENTER, f"a7_s{j}", anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x, 5.55, .45, 18 / 72 * 1.9, "›", 24, AMBER, HEAD, PP_ALIGN.CENTER, f"a8_s{j}", anchor=MSO_ANCHOR.MIDDLE)
         x += .45
-text(s, x + .35, 5.6, 3.5, .5, "the loop behind every build", 18, MUTED, name="a7_t", anchor=MSO_ANCHOR.MIDDLE)
+text(s, x + .35, 5.6, 3.5, .5, "the loop behind every build", 18, MUTED, name="a8_t", anchor=MSO_ANCHOR.MIDDLE)
 notes(s, "Every build followed the same loop: implement, test, observe, correct.\n"
          "Build 1 was the first prototype. Builds 2–4 textures, sound, first headset fixes. 5–8 creature, weapon, guide, ending. "
          "9–11 crew stories, less text, new consoles. 12–14 new rooms, cockpit, longer finale. "
-         "15–16 comfort options and atmosphere.\n"
-         "Testing: in the editor, with an automated playthrough, and on the headset for earlier builds.\n[1 minute]")
+         "15–16 comfort options and atmosphere. 17–19 fixes found by playing on the Quest 3.\n"
+         "Testing: in the editor, with an automated playthrough, and on the headset, on Quest 3.\n[1 minute]")
 for n in (5, 6, 7, 8, 9, 10, 11):
     reuse(n)
 
@@ -220,7 +220,7 @@ SECTION[0] = "Implementation"
 reuse(15)
 s = new_slide()
 title(s, "Implementation in numbers")
-nums = [("46", "C# scripts", AMBER), ("6,900", "lines of code", CYAN), ("34", "sound effects", RED), ("16", "builds", TXT)]
+nums = [("46", "C# scripts", AMBER), ("6,900", "lines of code", CYAN), ("34", "sound effects", RED), ("19", "builds", TXT)]
 for i, (n, lab, c) in enumerate(nums):
     x = .78 + i * 3.02
     text(s, x, 1.95, 2.9, 1.3, n, 58, c, HEAD, name=f"a{i+1}_n")
@@ -233,7 +233,7 @@ for j, t in enumerate(stack):
 text(s, .8, 5.75, 11.5, .5, "Baked lighting, glowing materials and fixed foveated rendering [5] keep it light for a standalone headset.",
      17, MUTED, name="a6_t")
 notes(s, "46 runtime C# scripts, about 6,900 lines. 34 sound effects synthesised in code (22 kHz mono). "
-         "16 builds, each stamped with its version by the build menu.\n"
+         "19 builds, each stamped with its version by the build menu.\n"
          "A standalone headset has a phone-class chip, so: baked lighting, no extra realtime lights, glowing materials "
          "instead, and fixed foveated rendering, which lowers resolution at the edges of the lenses.\n"
          "An autopilot plays the game from start to ending to test each build.\n[1 minute]")
@@ -275,12 +275,12 @@ notes(s, "GameState is the single source of truth. Interactions (your hands) set
 # ---------------- Evaluation ----------------
 SECTION[0] = "Evaluation"
 s = new_slide()
-title(s, "Gameplay demo", "43 seconds from the game, with its own sound")
-v = s.shapes.add_movie(os.path.join(M, "highlight.mp4"), Inches(2.37), Inches(1.98), Inches(8.6), Inches(4.84),
-                       poster_frame_image=os.path.join(M, "poster.jpg"), mime_type="video/mp4")
+title(s, "Gameplay demo", "55 seconds of real play on Meta Quest 3, with the game's own sound")
+v = s.shapes.add_movie(os.path.join(M, "gameplay_montage.mp4"), Inches(2.37), Inches(1.98), Inches(8.6), Inches(4.84),
+                       poster_frame_image=os.path.join(M, "montage_poster.jpg"), mime_type="video/mp4")
 v.name = "video"
-notes(s, "The clip starts by itself (43 seconds, with the game's own sound). Do not talk over it. "
-         "It was captured in the game on the PC.\nIf it does not play, open Presentation/media/highlight.mp4.\n[About 1 minute]")
+notes(s, "The clip starts by itself (55 seconds, with the game's own sound). Do not talk over it. "
+         "This is my own run, recorded from the headset. It ends by inviting the audience to try the game: offer the headset.\nIf it does not play, open Presentation/media/gameplay_montage.mp4.\n[About 1 minute]")
 s = new_slide()
 title(s, "Results against the objectives")
 rows = [("O1", "Interaction", "Grab, sockets, valve, crank, keypad, rivet gun", "Met", CYAN),
