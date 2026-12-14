@@ -34501,7 +34501,7 @@ Transform:
   m_GameObject: {fileID: 220817748}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25.44769, y: 1.74, z: 1.0830039}
+  m_LocalPosition: {x: -23.54769, y: 1.74, z: 1.4860077}
   m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -97069,8 +97069,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 759541085}
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 0, z: 1.0930039}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 1.4960077}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -97078,7 +97078,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -25.3, y: 2.25}
+  m_AnchoredPosition: {x: -23.4, y: 2.25}
   m_SizeDelta: {x: 0.9, y: 0.22}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &759541087
@@ -108602,7 +108602,7 @@ Transform:
   m_GameObject: {fileID: 929701534}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25.3, y: 1.57, z: 1.1030039}
+  m_LocalPosition: {x: -23.4, y: 1.57, z: 1.5060077}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -108645,7 +108645,7 @@ MonoBehaviour:
       m_Calls: []
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
-  m_ShowInteractableHoverMeshes: 0
+  m_ShowInteractableHoverMeshes: 1
   m_InteractableHoverMeshMaterial: {fileID: 0}
   m_InteractableCantHoverMeshMaterial: {fileID: 0}
   m_SocketActive: 1
@@ -108675,7 +108675,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.08
+  m_Radius: 0.14
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &933207338
 GameObject:
@@ -108974,7 +108974,7 @@ Transform:
   m_GameObject: {fileID: 935686782}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25.3, y: 1.74, z: 1.0830039}
+  m_LocalPosition: {x: -23.4, y: 1.74, z: 1.4860077}
   m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -126752,7 +126752,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -161330,7 +161330,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -171346,8 +171346,8 @@ MonoBehaviour:
   scale: 0.011
   dotSize: 0.018
   wrist: 1
-  anchor: {fileID: 6644439965998568732}
-  anchorOffset: {x: -0.104, y: -0.02, z: -0.19}
+  anchor: {fileID: 6644439967852467709}
+  anchorOffset: {x: 0.104, y: -0.02, z: -0.19}
   lift: 0.16
 --- !u!1001 &1687802002
 PrefabInstance:
@@ -176993,7 +176993,7 @@ Transform:
   m_GameObject: {fileID: 1704601578}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: -25.3, y: 0.95, z: 1.21}
+  m_LocalPosition: {x: -23.4, y: 0.95, z: 1.6130038}
   m_LocalScale: {x: 0.53006333, y: 0.53006333, z: 0.53006333}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -189869,7 +189869,7 @@ Transform:
   m_GameObject: {fileID: 1901044462}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25.15231, y: 1.74, z: 1.0830039}
+  m_LocalPosition: {x: -23.25231, y: 1.74, z: 1.4860077}
   m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -190285,7 +190285,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -205223,7 +205223,7 @@ Transform:
   m_GameObject: {fileID: 2043735084}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25.15231, y: 1.57, z: 1.1030039}
+  m_LocalPosition: {x: -23.25231, y: 1.57, z: 1.5060077}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -205266,7 +205266,7 @@ MonoBehaviour:
       m_Calls: []
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
-  m_ShowInteractableHoverMeshes: 0
+  m_ShowInteractableHoverMeshes: 1
   m_InteractableHoverMeshMaterial: {fileID: 0}
   m_InteractableCantHoverMeshMaterial: {fileID: 0}
   m_SocketActive: 1
@@ -205296,7 +205296,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.08
+  m_Radius: 0.14
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2044003888
 GameObject:
@@ -223570,7 +223570,7 @@ Transform:
   m_GameObject: {fileID: 2108598060}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25.44769, y: 1.57, z: 1.1030039}
+  m_LocalPosition: {x: -23.54769, y: 1.57, z: 1.5060077}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -223613,7 +223613,7 @@ MonoBehaviour:
       m_Calls: []
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
-  m_ShowInteractableHoverMeshes: 0
+  m_ShowInteractableHoverMeshes: 1
   m_InteractableHoverMeshMaterial: {fileID: 0}
   m_InteractableCantHoverMeshMaterial: {fileID: 0}
   m_SocketActive: 1
@@ -223643,7 +223643,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.08
+  m_Radius: 0.14
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2111824286
 GameObject:

@@ -67,3 +67,5 @@ TempAssembly.dll
 *.slnx
 *.blend1
 
+
+/Tools/scrcpy/

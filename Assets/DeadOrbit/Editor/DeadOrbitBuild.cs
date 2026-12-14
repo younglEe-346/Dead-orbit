@@ -11,8 +11,8 @@ namespace DeadOrbit.EditorTools
     public static class DeadOrbitBuild
     {
         // Raise BOTH for every new version: the name people see, and the number Android compares.
-        const string Version = "0.16.0";
-        const int VersionCode = 16;
+        const string Version = "0.19.0";
+        const int VersionCode = 19;
         const string Scene = "Assets/Scenes/DeadOrbit.unity";
 
         /// <summary>Writes the version into Player Settings and puts Dead Orbit first in the build list,

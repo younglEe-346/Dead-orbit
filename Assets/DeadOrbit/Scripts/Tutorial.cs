@@ -14,6 +14,7 @@ namespace DeadOrbit
     {
         public Texture2D atlas;
         public float stepTimeout = 40f;
+        const float CardSize = 0.9f;
 
         Renderer _picture;
         Renderer[] _dots;
@@ -27,11 +28,13 @@ namespace DeadOrbit
         void Start()
         {
             var tex = atlas ? atlas : Resources.Load<Texture2D>("DO_Tutorial");
-            _picture = Icons.Make("Picture", transform, new Vector3(0f, 0.08f, 0f), 0.62f, 5, Color.white, Color.clear, tex, 0);
-            var back = Icons.Make("Back", transform, new Vector3(0f, 0.04f, 0.01f), 0.8f, 3, new Color(0.3f, 0.8f, 1f, 1f), new Color(0.02f, 0.04f, 0.07f, 0.85f), null, 0, 0.74f);
+            _picture = Icons.Make("Picture", transform, new Vector3(0f, 0.08f, 0f), CardSize, 5, Color.white, Color.clear, tex, 0);
+            // a soft glow behind the card, so it sits in its own pool of space instead of floating on the wall
+            var halo = Icons.Make("Halo", transform, new Vector3(0f, 0.08f, 0.03f), CardSize * 1.9f, 5, Color.white, Color.clear, Resources.Load<Texture2D>("DO_TutorialHalo"), 0);
+            halo.sharedMaterial.SetVector("_Cell", new Vector4(0f, 0f, 1f, 1f));   // the whole texture, not an icon cell
             _dots = new Renderer[4];
             for (int i = 0; i < 4; i++)
-                _dots[i] = Icons.Make("Dot" + i, transform, new Vector3((i - 1.5f) * 0.1f, -0.33f, -0.005f), 0.05f, 4, new Color(0.35f, 0.4f, 0.5f), Color.clear, null, 0);
+                _dots[i] = Icons.Make("Dot" + i, transform, new Vector3((i - 1.5f) * 0.1f, -0.43f, -0.005f), 0.05f, 4, new Color(0.35f, 0.4f, 0.5f), Color.clear, null, 0);
             SetStep(0);
         }
 
@@ -63,8 +66,8 @@ namespace DeadOrbit
             if (done) Next();
 
             // pulse the picture a little so it reads as "do this"
-            float p = 1f + 0.03f * Mathf.Sin(Time.time * 4f);
-            _picture.transform.localScale = new Vector3(0.62f * p, 0.62f * p, 1f);
+            float p = 1f + 0.012f * Mathf.Sin(Time.time * 3f);
+            _picture.transform.localScale = new Vector3(CardSize * p, CardSize * p, 1f);
         }
 
         void Next()

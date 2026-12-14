@@ -82,7 +82,7 @@ namespace DeadOrbit
                 {
                     shutters[i].position = start[i] + dir[i] * travel * e;
                     bool middle = (start[i] - centre).sqrMagnitude < 0.01f;       // the centre blade folds away first
-                    shutters[i].localScale = scale0[i] * Mathf.Lerp(1f, middle ? 0f : 0.05f, middle ? e * 2.5f : e);
+                    shutters[i].localScale = scale0[i] * Mathf.Lerp(1f, middle ? 0f : 0.05f, middle ? e * 7f : e);
                 }
                 yield return null;
             }

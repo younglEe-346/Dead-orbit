@@ -59,6 +59,8 @@ namespace DeadOrbit
 
         void Update()
         {
+            // the ring draws on top of everything, the black screen included: hide it while the screen is faded
+            if (progressRing) progressRing.forceRenderingOff = GameState.I && GameState.I.Teleporting;
             if (Done || !_hand || !spinner) return;
             Vector3 axis = spinner.TransformDirection(localAxis).normalized;
             Vector3 v = Vector3.ProjectOnPlane(_hand.position - spinner.position, axis);

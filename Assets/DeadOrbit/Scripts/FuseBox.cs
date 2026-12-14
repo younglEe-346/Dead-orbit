@@ -65,7 +65,7 @@ namespace DeadOrbit
                 _mpb.SetColor("_EmissionColor", c * 2.2f);
                 slotLights[i].SetPropertyBlock(_mpb);
             }
-            if (label) { label.text = Done ? "ON" : Inserted + " / " + sockets.Length; label.color = Done ? new Color(0.4f, 1f, 0.6f) : new Color(1f, 0.8f, 0.3f); }
+            if (label) { label.text = Done ? "POWER ON" : "FUSES HERE  " + Inserted + " / " + sockets.Length; label.color = Done ? new Color(0.4f, 1f, 0.6f) : new Color(1f, 0.8f, 0.3f); }
         }
 
         void Complete()

@@ -10,7 +10,7 @@ namespace DeadOrbit
 {
     /// <summary>
     /// Everything that makes the game easier on a first-time player:
-    ///  - two picture cards at the start, COMFORT or IMMERSIVE (comfort is chosen if the player just carries on)
+    ///  - comfort is always the starting mode; immersive can be switched on from the pause menu
     ///  - comfort: darkened edges while walking, step turning, slow gentle flicker
     ///  - two extra pause menu buttons: reset height (seated or short players) and bring my things
     ///  - anything dropped on the floor floats back up to waist height, so nobody has to bend down
@@ -32,9 +32,8 @@ namespace DeadOrbit
         StickLocomotion _move;
         Renderer _overlay;
         MaterialPropertyBlock _mpb;
-        float _vignette, _shown;
+        float _vignette;
         bool _menuWasOpen;
-        readonly List<GameObject> _cards = new List<GameObject>();
         TextMeshPro _modeLabel;
 
         class Item { public XRGrabInteractable grab; public Rigidbody body; public Vector3 home; public float onFloor; }
@@ -45,6 +44,7 @@ namespace DeadOrbit
             _rig = FindFirstObjectByType<XROrigin>();
             _move = FindFirstObjectByType<StickLocomotion>();
             _mpb = new MaterialPropertyBlock();
+            if (Choice < 0) Choice = 0;          // everyone starts in comfort; immersive is opt-in from the pause menu
             Apply();
             foreach (var g in FindObjectsByType<XRGrabInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -62,14 +62,12 @@ namespace DeadOrbit
         {
             Choice = choice;
             Apply();
-            foreach (var c in _cards) if (c) Destroy(c);
-            _cards.Clear();
             StationAudio.UI(Sfx.Chime, 0.6f);
         }
 
         void Apply()
         {
-            if (_move) _move.smoothTurn = !IsComfort;
+            if (_move) { _move.smoothTurn = !IsComfort; _move.moveSpeed = IsComfort ? 1.35f : 1.6f; }
             StationLights.Calm = IsComfort;
             if (_modeLabel) _modeLabel.text = IsComfort ? "MODE: COMFORT" : "MODE: IMMERSIVE";
         }
@@ -102,35 +100,6 @@ namespace DeadOrbit
             c.transform.localPosition = new Vector3(at.x + 0.44f, top - 0.2f, at.z);
             _modeLabel = c.GetComponentInChildren<TextMeshPro>(true);
             Apply();
-        }
-
-        void ShowCards()
-        {
-            var cam = Camera.main;
-            if (!cam || !PauseMenu.I) return;
-            Vector3 fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;
-            var rot = Quaternion.LookRotation(fwd);
-            Vector3 centre = cam.transform.position + fwd * 0.75f + Vector3.down * 0.32f;
-            for (int i = 0; i < 2; i++)
-            {
-                int k = i;
-                var go = CloneButton(i == 0 ? "CardComfort" : "CardImmersive", i == 0 ? "COMFORT" : "IMMERSIVE", transform, delegate { Choose(k); });
-                if (!go) return;
-                go.transform.SetPositionAndRotation(centre + rot * new Vector3((i == 0 ? -0.22f : 0.22f), 0f, 0f), rot);
-                go.transform.localScale = Vector3.one * 0.95f;
-                var pic = GameObject.CreatePrimitive(PrimitiveType.Quad);
-                Destroy(pic.GetComponent<Collider>());
-                pic.transform.SetParent(go.transform, false);
-                pic.transform.localPosition = new Vector3(0f, 0.17f, 0f);
-                pic.transform.localScale = new Vector3(0.26f, 0.26f, 1f);
-                var r = pic.GetComponent<Renderer>();
-                r.sharedMaterial = i == 0 ? comfortPicture : immersivePicture;
-                r.shadowCastingMode = ShadowCastingMode.Off;
-                var col = go.GetComponent<BoxCollider>();                  // the picture can be touched too
-                col.center = new Vector3(0f, 0.1f, 0.01f);
-                col.size = new Vector3(0.4f, 0.34f, 0.05f);
-                _cards.Add(go);
-            }
         }
 
         // ------------------------------------------------------------------ helpers for the body
@@ -198,12 +167,6 @@ namespace DeadOrbit
         // ------------------------------------------------------------------ every frame
         void Update()
         {
-            _shown += Time.deltaTime;
-            if (Choice < 0)
-            {
-                if (_cards.Count == 0 && _shown > 1.5f && _shown < 3f) ShowCards();
-                if ((GameState.I && GameState.I.Started) || _shown > 30f) Choose(0);
-            }
             Recall();
             ClearTheMenu();
         }

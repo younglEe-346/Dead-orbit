@@ -142,7 +142,7 @@ namespace DeadOrbit
             float dist = 0f, speed = 0f;
             for (float t = 0f; t < 14f; t += Time.deltaTime)
             {
-                speed = Mathf.Min(1.6f, speed + Time.deltaTime * 0.25f);
+                speed = Comfort.IsComfort ? 1f : Mathf.Min(1.6f, speed + Time.deltaTime * 0.25f);   // no acceleration in comfort
                 dist += speed * Time.deltaTime;
                 cockpit.position -= cockpit.forward * speed * Time.deltaTime;   // backwards, away from the station
                 engine.volume = Mathf.Lerp(engine.volume, t > 9f ? 0.9f : 0.3f, Time.deltaTime);
@@ -203,7 +203,7 @@ namespace DeadOrbit
             {
                 float k = Mathf.Clamp01(t / 3f);
                 SetSky(new Color(0.22f, 0.42f, 0.72f, 0.9f * k));
-                float sway = Mathf.Sin(t * 1.7f) * 0.025f;                 // the capsule swings under the chute
+                float sway = Comfort.IsComfort ? 0f : Mathf.Sin(t * 1.7f) * 0.025f;   // the capsule swings under the chute
                 cockpit.position += (cockpit.right * sway - cockpit.up * 0.6f) * Time.deltaTime;
                 if (consoleText) consoleText.text = "PARACHUTE\n<size=70%>ALT " + Mathf.Lerp(3000f, 0f, t / 9f).ToString("0") + " m</size>";
                 yield return null;

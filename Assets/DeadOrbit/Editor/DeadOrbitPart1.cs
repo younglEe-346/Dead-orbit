@@ -125,7 +125,7 @@ namespace DeadOrbit.EditorTools
             hubMap.GetComponent<StationMap>().dotSize = 0.055f;
             WallMap(root, "Map_LifeSupport", new Vector3(-19.75f, 1.45f, 1.33f), rooms, hatches);
 
-            var hand = GameObject.Find("LeftHand (Smooth locomotion)");
+            var hand = GameObject.Find("RightHand (Teleport Locomotion)");   // the wrist screen is on the left
             var w = new GameObject("WristMap");
             w.transform.SetParent(root, false);
             var m = w.AddComponent<StationMap>();
@@ -133,6 +133,7 @@ namespace DeadOrbit.EditorTools
             m.hatches = hatches;
             m.wrist = true;
             m.anchor = hand ? hand.transform : null;
+            m.anchorOffset = new Vector3(0.104f, -0.02f, -0.19f);
             m.scale = 0.011f;
             m.dotSize = 0.018f;
             m.lift = 0.16f;

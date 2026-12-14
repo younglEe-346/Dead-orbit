@@ -219,7 +219,7 @@ namespace DeadOrbit
                     yield return LookAt(p, 0.8f);
                     yield return WalkTo(-22.46f, 0f);
                 }
-                yield return LookAt(fuseBox.transform.position, 1f);
+                yield return LookAt(fuseBox.sockets[1].transform.position, 1f);
                 fuseBox.ForceComplete();
                 yield return new WaitForSeconds(2f);
             }

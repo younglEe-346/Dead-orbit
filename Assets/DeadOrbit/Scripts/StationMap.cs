@@ -6,7 +6,7 @@ namespace DeadOrbit
     /// A no-words map of the station: every module is a glowing outline, the player is a white dot with a heading line,
     /// the current goal is a blinking amber pin, locked hatches are red bars.
     /// Wall mode: a flat panel on a wall (forward = up). Wrist mode: a small world-aligned hologram that pops up
-    /// above the left wrist when the player looks at it, so the pin points the real way to go.
+    /// above the right wrist when the player looks at it, so the pin points the real way to go.
     /// </summary>
     public class StationMap : MonoBehaviour
     {

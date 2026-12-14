@@ -81,8 +81,7 @@ namespace DeadOrbit.EditorTools
             // valve on the west wall: the wheel faces the room
             var valve = Model(bay, "Valve", new Vector3(west + 0.2f, 1.15f, -3.3f), 90f, 0.55f, true, false);
             valve.name = "ValveWheel";
-            var sc = valve.gameObject.AddComponent<SphereCollider>();
-            sc.isTrigger = true;
+            var sc = valve.gameObject.AddComponent<SphereCollider>();     // solid: the hands ignore triggers
             Bounds vb = Bounds(valve);
             sc.center = valve.transform.InverseTransformPoint(vb.center);
             sc.radius = 0.3f / valve.transform.lossyScale.x;
@@ -122,8 +121,8 @@ namespace DeadOrbit.EditorTools
             var robotics = GameObject.Find("Hatch_Robotics");
             if (!robotics) { Debug.LogWarning("[DeadOrbit] Hatch_Robotics not found."); return; }
 
-            // breaker box on the corridor wall just past the hatch
-            Vector3 from = new Vector3(-25.3f, 1.3f, 0f);
+            // breaker box on the hub wall, on the player's side of the hatch it powers
+            Vector3 from = new Vector3(-23.4f, 1.3f, 0f);
             Vector3 wall = Wall(from, Vector3.forward);
             var box = Model(sys, "BreakerPanel", new Vector3(from.x, 0.95f, wall.z - 0.13f), 180f, 1.0f, false, false);
             box.name = "FuseBoxModel";
@@ -138,9 +137,9 @@ namespace DeadOrbit.EditorTools
                 s.transform.position = new Vector3(b.center.x + (1 - i) * b.size.x * 0.27f, b.min.y + b.size.y * 0.62f, b.min.z - 0.03f);
                 var col = s.AddComponent<SphereCollider>();
                 col.isTrigger = true;
-                col.radius = 0.08f;
+                col.radius = 0.14f;
                 var si = s.AddComponent<XRSocketInteractor>();
-                si.showInteractableHoverMeshes = false;
+                si.showInteractableHoverMeshes = true;
                 sockets.Add(si);
                 var lamp = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 Object.DestroyImmediate(lamp.GetComponent<Collider>());
@@ -153,7 +152,7 @@ namespace DeadOrbit.EditorTools
             }
             fb.sockets = sockets.ToArray();
             fb.slotLights = lights.ToArray();
-            fb.label = Label(sys, "FuseSign", new Vector3(b.center.x, b.max.y + 0.3f, b.min.z - 0.04f), 180f, "0 / 3", Icons.Fuse);
+            fb.label = Label(sys, "FuseSign", new Vector3(b.center.x, b.max.y + 0.3f, b.min.z - 0.04f), 0f, "0 / 3", Icons.Fuse);
             var hatch = robotics.GetComponent<HatchDoor>();
             fb.hatch = hatch;
             if (hatch) { hatch.fuseBox = fb; EditorUtility.SetDirty(hatch); }
@@ -209,8 +208,7 @@ namespace DeadOrbit.EditorTools
             var crank = Model(room, "Crank", new Vector3(west + 0.2f, 1.2f, 4.6f), 90f, 0.5f, true, false);
             crank.name = "CrankHandle";
             Bounds cb = Bounds(crank);
-            var sc = crank.gameObject.AddComponent<SphereCollider>();
-            sc.isTrigger = true;
+            var sc = crank.gameObject.AddComponent<SphereCollider>();     // solid: the hands ignore triggers
             sc.center = crank.transform.InverseTransformPoint(cb.center);
             sc.radius = 0.3f / crank.transform.lossyScale.x;
             crank.gameObject.AddComponent<XRSimpleInteractable>();
@@ -323,7 +321,6 @@ namespace DeadOrbit.EditorTools
             var knob = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             knob.name = "Knob";
             var kc = knob.GetComponent<SphereCollider>();
-            kc.isTrigger = true;
             kc.radius = 1.4f;
             knob.transform.SetParent(pivot, false);
             knob.transform.localPosition = new Vector3(0f, 0.33f, 0f);

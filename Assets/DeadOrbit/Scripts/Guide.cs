@@ -45,7 +45,7 @@ namespace DeadOrbit
             "Read the LOCKER CODE\n<size=70%>it is written on the wall of this room</size>",
             "Open the WEAPON LOCKER\n<size=70%>type 9 0 3 then OK</size>",
             "Take the RIVET GUN\n<size=70%>trigger = shoot</size>",
-            "Fix the FUSE BOX\n<size=70%>3 yellow fuses, the box is next to the Robotics hatch</size>",
+            "Put 3 FUSES in the FUSE BOX\n<size=70%>the box is on the wall before the Robotics hatch</size>",
             "Open the ROBOTICS HATCH\n<size=70%>end of the station</size>",
             "Release the CLAMPS\n<size=70%>press the buttons in the order shown</size>",
             "Open the WINDOW SHUTTERS\n<size=70%>big button near the round window</size>",
@@ -322,7 +322,7 @@ namespace DeadOrbit
                 case Step.Valve: if (_valve && _valve.wheel) { t = _valve.wheel.transform; up = 0.3f; } break;
                 case Step.Medkit: if (_medkit && _medkit.gameObject.activeInHierarchy && !Held(_medkit.GetComponent<XRGrabInteractable>())) t = _medkit.transform; break;
                 case Step.Fuses:
-                    if (HeldFuse() != null) { if (_fuseBox) t = _fuseBox.transform; up = 0.5f; break; }
+                    if (HeldFuse() != null) { if (_fuseBox) t = _fuseBox.sockets[1].transform; up = 0.45f; break; }
                     float bf = float.MaxValue;
                     foreach (var fz in FindObjectsByType<Fuse>(FindObjectsSortMode.None))
                     {

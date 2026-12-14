@@ -13,7 +13,7 @@
   <img alt="XR Interaction Toolkit" src="https://img.shields.io/badge/XR%20Interaction%20Toolkit-3.3.2-56d8f2">
   <img alt="OpenXR" src="https://img.shields.io/badge/OpenXR-1.19-7a5cff">
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Meta%20Quest%202%20%7C%203-1c1e21">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.16.0-ffc23d">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.19.0-ffc23d">
 </p>
 
 ---
@@ -50,11 +50,11 @@ Meanwhile, something else is on board. It freezes when you look at it, and moves
 - **Hand-based interactions**: grabbing, sockets, buttons, levers, valves and cranks with the XR Interaction Toolkit (`XRGrabInteractable`, `XRSocketInteractor`, `XRSimpleInteractable`).
 - **Look-aware creature**: `Stalker.cs` is a state machine (Dormant, Hidden, Hunting) that checks whether the player is watching it.
 - **Guide without a script**: `Guide.cs` reads the flags in `GameState.cs` and always points to the first unfinished task, so skipping or resetting a step never breaks progress.
-- **Wrist screen**: CO₂ level, flashlight battery and current goal on a suit gauntlet, plus a holographic station map.
+- **Wrist screen**: CO₂ level, flashlight battery and current goal on a suit gauntlet, on the left wrist, and a holographic station map on the right.
 - **Info panels** that stay hidden until you walk up to them.
 - **Procedural sound**: ambience and effects are generated in code (`DeadOrbitAudio.cs`) and cached as `AudioClip`s; the voice lines are recorded separately.
 - **Mood lighting with no realtime lights**: baked lightmaps and light probes are swapped between red, neutral and black states (`Mood.cs`).
-- **Comfort and performance for standalone VR**: thumbstick walking with snap turning, a comfort vignette while moving, 72 Hz target, fixed foveated rendering, emissive materials instead of extra lights.
+- **Comfort and performance for standalone VR**: every game starts in comfort mode (immersive is opt-in from the pause menu), thumbstick walking with snap turning, a comfort vignette while moving, 72 Hz target, fixed foveated rendering, emissive materials instead of extra lights.
 - **Pause menu, tutorial and presenter controls** for demos.
 
 ## Tech stack
