@@ -286,9 +286,9 @@ title(s, "Results against the objectives")
 rows = [("O1", "Interaction", "Grab, sockets, valve, crank, keypad, rivet gun", "Met", CYAN),
         ("O2", "Learning", "Panels that open on approach, two crew logs", "Met", CYAN),
         ("O3", "Audio", "34 effects synthesised in code", "Met", CYAN),
-        ("O4", "Platform", "Earlier builds ran on Quest; build 16 not yet", "Partly", AMBER),
-        ("O5", "Performance", "Build 4 held 72 FPS most of the time", "To measure", AMBER),
-        ("O6", "Accessibility", "Changed after feedback; no user study yet", "To evaluate", AMBER)]
+        ("O4", "Platform", "Build 18 played start to finish on Quest 3", "Met", CYAN),
+        ("O5", "Performance", "Average 72 FPS on Quest 3 (target 72)", "Met", CYAN),
+        ("O6", "Accessibility", "Comfort mode by default; no user study yet", "To evaluate", AMBER)]
 for i, (k, n, ev, st, c) in enumerate(rows):
     y = 1.75 + i * .82
     g = i + 1
@@ -297,20 +297,20 @@ for i, (k, n, ev, st, c) in enumerate(rows):
     text(s, 1.55, y + .08, 2.6, .5, n, 21, TXT, HEAD, name=f"a{g}_n")
     text(s, 4.25, y + .12, 5.9, .5, ev, 17, MUTED, name=f"a{g}_e")
     pill(s, 10.45, y + .05, st, c, "0B1220", f"a{g}_s", 15, 2.1)
-notes(s, "Be exact. O1 to O3 are met. The automated playthrough of build 16 ran in the editor with no console "
-         "errors, but build 16 has not been tested on a headset yet.\n"
-         "O4: earlier builds ran on Quest. O5: only build 4 was measured. O6: changes made after feedback, "
-         "no structured user study yet. Update this slide after the headset test.\n[1 minute]")
+notes(s, "Be exact. O1 to O5 are met. Build 18 was played on a Quest 3 from the start to the splashdown.\n"
+         "Frame rate on Quest 3: build 16 averaged 72.9 FPS; build 18 averaged 72.4 FPS while the screen was being "
+         "recorded, with 7 of 602 one-second samples below 68. Quest 2 was not measured.\n"
+         "O6 stays open: one tester felt nausea, so every game now starts in comfort mode. No structured study yet.\n[1 minute]")
 
 s = new_slide()
 title(s, "Problems solved and limitations")
 text(s, .8, 1.85, 5.5, .7, "Solved", 36, CYAN, HEAD, name="a1_h")
-for j, t in enumerate(["Teleport error on Quest 2,\nfixed in build 4", "Missing script on a power cell\nand the air filter, fixed in build 7",
+for j, t in enumerate(["Hands could not turn the valve\nor crank, fixed in build 17", "Fuse box was behind the door it\npowers, fixed in build 18",
                        "Pink objects, fixed by swapping\nlight probes with the lightmaps"]):
     dot(s, .97, 2.98 + j * 1.15, .2, CYAN, f"a1_d{j}")
     text(s, 1.3, 2.75 + j * 1.15, 5.2, .9, t, 20, TXT, name=f"a1_t{j}", spacing=1.1)
 text(s, 7.0, 1.85, 5.5, .7, "Limitations", 36, AMBER, HEAD, name="a2_h")
-for j, t in enumerate(["Build 16 not yet tested\non a headset", "Frame rate not measured\nsince build 4",
+for j, t in enumerate(["One tester felt nausea;\ncomfort is now the default", "Frame rate not measured\non Quest 2",
                        "No structured study\nwith new players"]):
     dot(s, 7.17, 2.98 + j * 1.15, .2, AMBER, f"a2_d{j}")
     text(s, 7.5, 2.75 + j * 1.15, 5.0, .9, t, 20, TXT, name=f"a2_t{j}", spacing=1.1)
@@ -323,7 +323,7 @@ SECTION[0] = "Conclusion"
 s = new_slide()
 title(s, "Conclusion")
 ans = [("Tension", RED, "comes from gaze, sound and light"), ("Clarity", CYAN, "comes from icons, an arrow and a voice"),
-       ("Comfort", AMBER, "comes from a choice made before you start")]
+       ("Comfort", AMBER, "comes from a gentle mode that is on from the start")]
 for i, (w, c, rest) in enumerate(ans):
     y = 1.8 + i * .78
     text(s, .8, y, 2.6, .6, w, 30, c, HEAD, name=f"a{i+1}_w")
@@ -334,7 +334,7 @@ for j, t in enumerate(["Playtest with new players", "Measure discomfort (SSQ)", 
     b = pill(s, x, 5.05, t, TILE, TXT, f"a5_p{j}", 16)
     x += b.width / 914400 + .3
 notes(s, "Answer the research question: tension comes from gaze, sound and light; clarity from icons, the wrist screen "
-         "and the guide; comfort from a choice made before starting.\n"
+         "and the guide; comfort from a gentle mode that is on from the start.\n"
          "Whether it really works for non-gamers still has to be measured: playtests where I watch where people get "
          "stuck, the Simulator Sickness Questionnaire (SSQ) for discomfort, and frame-rate profiling on Quest 2.\n[45 seconds]")
 
